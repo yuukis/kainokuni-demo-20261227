@@ -33,7 +33,8 @@
 - 山梨県点群データ (山梨県、CC BY 4.0) を加工
 - 地理院タイル (標高タイル) を加工
 - 部屋の形: 山梨県立図書館 施設平面図
+- 建物の位置と向きの基準: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL)
 
 ## ライセンス
 
-コードは [MIT License](LICENSE)。`public/data` のデータは対象外で、上記の出典元の利用条件 (山梨県点群データは CC BY 4.0、地理院タイルは国土地理院コンテンツ利用規約) に従う。
+コードは [MIT License](LICENSE)。`public/data` のデータは対象外で、上記の出典元の利用条件 (山梨県点群データは CC BY 4.0、地理院タイルは国土地理院コンテンツ利用規約、OpenStreetMap は ODbL) に従う。
