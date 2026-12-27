@@ -10,4 +10,5 @@ cp -r dist/. "$tmp"; touch "$tmp/.nojekyll"
 git -C "$tmp" init -q -b gh-pages
 git -C "$tmp" add -A
 git -C "$tmp" -c user.name="$name" -c user.email="$mail" commit -q -m "Deploy $rev"
-git -C "$tmp" push -q --force "$url" gh-pages
+# gh のログイン情報を使う。点群データが大きいため送信バッファも広げる
+git -C "$tmp" -c credential.helper='!gh auth git-credential' -c http.postBuffer=104857600 push -q --force "$url" gh-pages
