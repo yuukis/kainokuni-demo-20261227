@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交流ルームの日差し｜山梨県立図書館</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/src/style.css"></head>
+<body>
+<main id="stage"><canvas id="gl" aria-label="図書館周辺の3D点群"></canvas>
+  <div class="views" role="group" aria-label="視点"><button data-view="out" aria-pressed="true">外から</button><button data-view="in" aria-pressed="false">席から</button><button data-view="top" aria-pressed="false">真上</button></div>
+  <p id="load">点群を読み込んでいます…</p>
+</main>
+<aside>
+  <header><h1>交流ルームの日差し</h1><p>山梨県立図書館の窓に、いつ直射日光が入るか</p></header>
+  <div class="rooms" id="rooms" role="group" aria-label="部屋"></div>
+  <div class="date"><input type="date" id="date" aria-label="日付" min="2020-01-01" max="2039-12-31" required><button data-d="today">今日</button><button data-d="03-20">春分</button><button data-d="06-21">夏至</button><button data-d="12-22">冬至</button></div>
+  <section class="answer" aria-live="polite"><strong id="ans"></strong><span id="ansSub"></span></section>
+  <section><div class="row"><h2>1日の変化</h2><button id="play">再生</button></div>
+    <svg id="day" viewBox="0 0 360 84" role="img" aria-label="窓に日が当たる割合の1日の変化"></svg>
+    <input type="range" id="time" min="540" max="1140" step="2" aria-label="時刻">
+    <p id="now"></p></section>
+  <section><h2>眩しい席</h2><div class="plan"><svg id="plan" role="img" aria-label="部屋の平面図。日が当たる席に色が付く"></svg><div id="seat"></div></div></section>
+  <section><h2>1年の早見表</h2><canvas id="year" width="720" height="400" aria-label="日付と時刻ごとの日当たり"></canvas>
+    <div class="legend"><span>窓に日が当たる割合</span><i></i><span>0</span><b></b><span>100%</span></div>
+    <details><summary>月ごとの時間帯を表で見る</summary><table id="tbl"><thead><tr><th>日付</th><th>日が入る時間帯</th></tr></thead><tbody></tbody></table></details></section>
+  <footer><p id="src"></p>
+    <p>晴天を仮定した直射日光の計算です。ブラインド、反射光、雲は含みません。窓の高さは床から3.0m、2階の床高は1階より5.0m上と仮定しています。樹木は計測時の形のまま、光を通さないものとして扱います。</p>
+    <p>出典: <a href="https://www.geospatial.jp/ckan/dataset/yamanashi-pointcloud-2024">山梨県点群データ（航空LP・MMS）</a>（山梨県、CC BY 4.0）を加工して作成。遠方の山は<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル（標高タイル）</a>を加工。部屋の形は<a href="https://www.lib-yamanashi.jp/zumen/">施設平面図</a>を参照。</p></footer>
+</aside><div id="tip" hidden></div>
+<script type="module" src="/src/main.js"></script></body></html>
